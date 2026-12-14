@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>Oddskoll</title>
+<style>
+:root{
+  --bg:#f4f6f8;--card:#fff;--ink:#14202b;--muted:#5d6b78;--line:#e2e7ec;
+  --accent:#0e8a5f;--accent-soft:#e3f4ec;--warn:#b4561a;--warn-soft:#fbeee4;--bad:#b3261e;
+  --chip:#eef1f4;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1720;--card:#17212b;--ink:#e7edf2;--muted:#93a1ad;--line:#26323d;
+  --accent:#3ccf93;--accent-soft:#163a2c;--warn:#f0a265;--warn-soft:#3a2818;--bad:#ff7b72;--chip:#212d38;
+}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+  padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+header{padding:16px 16px 6px}
+h1{margin:0;font-size:22px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:13px}
+.bar{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{border:0;background:var(--chip);color:var(--ink);padding:7px 12px;border-radius:99px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg)}
+.row{display:flex;align-items:center;gap:8px;padding:0 16px 6px;color:var(--muted);font-size:13px}
+.row input{width:64px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px}
+main{padding:4px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
+.match{font-weight:600;margin:3px 0 6px}
+.pick{font-size:17px;font-weight:700}
+.conf{display:flex;align-items:center;gap:8px;margin:8px 0}
+.dots{display:flex;gap:3px}
+.dots i{width:12px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.f{background:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13.5px}
+.grid b{display:block;font-size:16px}
+.lbl{color:var(--muted);font-size:12px}
+.val{display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;font-size:13px}
+.val.pos{background:var(--accent-soft);color:var(--accent)}
+.val.neg{background:var(--warn-soft);color:var(--warn)}
+.mine{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px}
+.mine input[type=number]{width:74px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+.mine label{margin-left:auto;display:flex;align-items:center;gap:6px}
+.mine input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.empty{text-align:center;color:var(--muted);padding:40px 20px}
+.big{font-size:28px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.hist{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.hist:last-child{border:0}
+.st{font-weight:700}
+.st.won{color:var(--accent)}.st.lost{color:var(--bad)}.st.pending,.st.void,.st.push{color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--muted);padding:10px 0 12px;font-size:12.5px}
+nav button.on{color:var(--accent);font-weight:700}
+nav span{display:block;font-size:19px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 4px}
+.badge{background:var(--accent);color:#fff;border-radius:99px;padding:0 6px;font-size:11px;margin-left:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Oddskoll</h1>
+  <div class="sub" id="updated">Laddar…</div>
+</header>
+<div class="bar" id="sports"></div>
+<div class="row" id="filterrow">Min odds <input id="minOdds" type="number" step="0.05" min="1.01"> · Max <input id="maxOdds" type="number" step="0.1" min="1.1"></div>
+<main id="view"></main>
+<nav>
+  <button data-tab="best" class="on"><span>★</span>Dagens bästa</button>
+  <button data-tab="others"><span>◎</span>Säkra utan värde</button>
+  <button data-tab="double"><span>⨉</span>Dubbel<b class="badge" id="dbadge" hidden></b></button>
+  <button data-tab="hist"><span>☰</span>Historik</button>
+</nav>
+<script>
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('oddskoll.'+k); return v ? JSON.parse(v) : d }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem('oddskoll.'+k, JSON.stringify(v)) }catch(e){} }
+};
+const BOOKS = {unibet_se:'Unibet',leovegas_se:'LeoVegas',betsson:'Betsson',nordicbet:'NordicBet',coolbet:'Coolbet',sport888:'888sport',pinnacle:'Pinnacle'};
+const SPORTS = [['all','Alla'],['soccer_','Fotboll'],['icehockey_','Hockey'],['tennis_','Tennis']];
+let data = null, hist = [], tab = 'best';
+let sport = store.get('sport','all');
+let myOdds = store.get('myOdds', {});
+let dbl = store.get('dbl', []);
+const filt = store.get('filt', {min:null, max:null});
+
+const pct = x => (x>0?'+':'') + Math.round(x*100) + ' %';
+const fmt = n => Number(n).toFixed(2);
+const when = s => new Date(s).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',weekday:'short',hour:'2-digit',minute:'2-digit'});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function oddsFor(p){ const m = parseFloat(myOdds[p.id]); return m > 1 ? m : p.best_odds }
+function valueFor(p){ return p.prob * oddsFor(p) - 1 }
+function allPicks(){ return data ? [...data.picks, ...data.others] : [] }
+function visible(list){
+  const mn = parseFloat(filt.min) || 0, mx = parseFloat(filt.max) || 99;
+  return list.filter(p => (sport==='all' || p.sport.startsWith(sport)) && oddsFor(p) >= mn && oddsFor(p) <= mx);
+}
+
+function card(p){
+  const v = valueFor(p), own = parseFloat(myOdds[p.id]) > 1;
+  const dots = Array.from({length:10},(_,i)=>`<i class="${i<p.confidence?'f':''}"></i>`).join('');
+  return `<div class="card">
+    <div class="meta"><span>${esc(p.league)}</span><span>${when(p.start)}</span></div>
+    <div class="match">${esc(p.home)} – ${esc(p.away)}</div>
+    <div class="pick">${esc(p.label)}</div>
+    <div class="conf"><div class="dots">${dots}</div><b>${p.confidence}/10</b>
+      <span class="lbl">${Math.round(p.prob*100)} % chans</span>
+      <span class="val ${v>=0?'pos':'neg'}" style="margin-left:auto">${pct(v)}</span></div>
+    <div class="grid">
+      <div><span class="lbl">Bästa odds</span><b>${fmt(p.best_odds)}</b>${esc(BOOKS[p.best_book]||p.best_book)}</div>
+      <div><span class="lbl">Spela om bet365 ger minst</span><b>${fmt(p.min_odds_for_value)}</b>rättvist ${fmt(p.fair_odds)}</div>
+    </div>
+    <div class="mine">Mina odds
+      <input type="number" step="0.01" min="1.01" inputmode="decimal" placeholder="${fmt(p.best_odds)}" value="${own?myOdds[p.id]:''}" data-odds="${esc(p.id)}">
+      <label>Dubbel <input type="checkbox" data-dbl="${esc(p.id)}" ${dbl.includes(p.id)?'checked':''}></label>
+    </div>
+    <div class="note">Källa: ${esc(p.source)} · ${p.n_books} bolag</div>
+  </div>`;
+}
+
+function renderList(list, emptyText){
+  const v = visible(list);
+  return v.length ? v.map(card).join('') : `<div class="empty"><div class="big">🫥</div>${emptyText}</div>`;
+}
+
+function combo(ids){
+  const ps = ids.map(id => allPicks().find(p => p.id === id)).filter(Boolean);
+  if (ps.length < 2) return null;
+  const odds = ps.reduce((a,p)=>a*oddsFor(p),1), prob = ps.reduce((a,p)=>a*p.prob,1);
+  return {ps, odds, prob, value: prob*odds-1};
+}
+function comboCard(c, title){
+  return `<div class="card"><div class="meta"><span>${title}</span><span class="val ${c.value>=0?'pos':'neg'}">${pct(c.value)}</span></div>
+    ${c.ps.map(p=>`<div class="hist"><span>${esc(p.label)}<br><span class="lbl">${esc(p.home)} – ${esc(p.away)}</span></span><b>${fmt(oddsFor(p))}</b></div>`).join('')}
+    <div class="grid" style="margin-top:8px"><div><span class="lbl">Totalt odds</span><b>${fmt(c.odds)}</b></div>
+    <div><span class="lbl">Chans att båda går in</span><b>${Math.round(c.prob*100)} %</b></div></div></div>`;
+}
+
+function renderDouble(){
+  let h = '';
+  const mine = combo(dbl);
+  if (mine) h += comboCard(mine, 'Din kombination');
+  else h += `<div class="note">Bocka i "Dubbel" på två eller fler spel så räknas oddset, chansen och värdet ut här. Fyll i dina egna bet365-odds på korten för exakt värde.</div>`;
+  if (dbl.length) h += `<p style="text-align:center"><button class="chip" id="clearDbl">Töm kombination</button></p>`;
+  const sugg = (data?.doubles || []).map(d => combo(d.ids)).filter(Boolean)
+    .filter(c => sport==='all' || c.ps.every(p=>p.sport.startsWith(sport)));
+  if (sugg.length) h += `<div class="note" style="margin-top:16px"><b>Förslag</b> – två spel som båda har värde:</div>` + sugg.map(c=>comboCard(c,'Förslag')).join('');
+  h += `<div class="note">Kom ihåg: i en dubbel multipliceras både oddsen och spelbolagets marginal. Kombinera bara spel som har värde var för sig.</div>`;
+  return h;
+}
+
+function renderHist(){
+  const done = hist.filter(h => ['won','lost'].includes(h.status) && (sport==='all' || h.sport.startsWith(sport)));
+  const won = done.filter(h=>h.status==='won');
+  const profit = won.reduce((a,h)=>a+h.best_odds,0) - done.length;
+  const avgOdds = done.length ? done.reduce((a,h)=>a+h.best_odds,0)/done.length : 0;
+  const hit = done.length ? won.length/done.length : 0;
+  let h = `<div class="stats">
+    <div><span class="lbl">Avgjorda</span><div class="big">${done.length}</div></div>
+    <div><span class="lbl">Träff</span><div class="big">${Math.round(hit*100)}%</div></div>
+    <div><span class="lbl">Avkastning</span><div class="big" style="color:${profit>=0?'var(--accent)':'var(--bad)'}">${done.length?pct(profit/done.length):'–'}</div></div></div>
+    <div class="note">${done.length ? `Snittodds ${fmt(avgOdds)} → du behöver ${Math.round(100/avgOdds)} % träff för att gå jämnt. Räknat med 1 kr per spel på bästa odds.` : 'Här loggas alla värdespel automatiskt och rättas efter matchen.'}
+    ${done.length && done.length < 100 ? ' Under 100 spel säger resultatet mest om tur – ge det tid.' : ''}</div>`;
+  const list = hist.filter(x => sport==='all' || x.sport.startsWith(sport)).slice().reverse().slice(0,80);
+  h += `<div class="card">` + (list.length ? list.map(x=>`<div class="hist"><span>${esc(x.label)}<br><span class="lbl">${esc(x.home)} – ${esc(x.away)} · ${when(x.start)}${x.result?' · '+esc(x.result):''}</span></span>
+     <span style="text-align:right">${fmt(x.best_odds)}<br><span class="st ${x.status}">${({won:'Vinst',lost:'Förlust',pending:'Väntar',push:'Återbet.',void:'Struken'})[x.status]}</span></span></div>`).join('') : '<div class="empty">Ingen historik än.</div>') + `</div>`;
+  return h;
+}
+
+function render(){
+  $('#sports').innerHTML = SPORTS.map(([k,n])=>`<button class="chip ${sport===k?'on':''}" data-sport="${k}">${n}</button>`).join('');
+  $('#filterrow').style.display = (tab==='best'||tab==='others') ? '' : 'none';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
+  const b = $('#dbadge'); b.hidden = !dbl.length; b.textContent = dbl.length;
+  let h = '';
+  if (!data) h = '<div class="empty">Ingen data än. Kör GitHub-workflowen "Uppdatera odds" en gång.</div>';
+  else if (tab==='best') h = `<div class="note">Spel där marknadens rättvisa chans × oddset hos dina bolag ger plus. Sorterat på värde.</div>` + renderList(data.picks, 'Inga spel med värde just nu.<br>Bra dag att avstå.');
+  else if (tab==='others') h = `<div class="note">Hög chans men inget värde hos dina bolag. Bara spela om bet365 ger minst oddset i högra rutan.</div>` + renderList(data.others, 'Inget här just nu.');
+  else if (tab==='double') h = renderDouble();
+  else h = renderHist();
+  $('#view').innerHTML = h;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-sport],#clearDbl'); if (!t) return;
+  if (t.dataset.tab) { tab = t.dataset.tab; window.scrollTo(0,0) }
+  if (t.dataset.sport) { sport = t.dataset.sport; store.set('sport', sport) }
+  if (t.id === 'clearDbl') { dbl = []; store.set('dbl', dbl) }
+  render();
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.dbl) {
+    dbl = t.checked ? [...new Set([...dbl, t.dataset.dbl])] : dbl.filter(x=>x!==t.dataset.dbl);
+    store.set('dbl', dbl); render();
+  } else if (t.dataset.odds) {
+    const v = parseFloat(t.value); if (v > 1) myOdds[t.dataset.odds] = v; else delete myOdds[t.dataset.odds];
+    store.set('myOdds', myOdds); render();
+  } else if (t.id==='minOdds' || t.id==='maxOdds') {
+    filt.min = $('#minOdds').value; filt.max = $('#maxOdds').value; store.set('filt', filt); render();
+  }
+});
+
+async function load(){
+  const bust = '?t=' + Date.now();
+  try {
+    const [p, h] = await Promise.all([fetch('data/picks.json'+bust), fetch('data/history.json'+bust)]);
+    data = p.ok ? await p.json() : null;
+    hist = h.ok ? await h.json() : [];
+  } catch(e) { data = null }
+  if (data) {
+    $('#minOdds').value = filt.min ?? data.filters.min_odds;
+    $('#maxOdds').value = filt.max ?? data.filters.max_odds;
+    filt.min = $('#minOdds').value; filt.max = $('#maxOdds').value;
+    const live = new Set(allPicks().map(p=>p.id));
+    dbl = dbl.filter(id => live.has(id)); store.set('dbl', dbl);
+    $('#updated').textContent = `Uppdaterad ${new Date(data.generated_at).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',dateStyle:'short',timeStyle:'short'})} · ${data.sports.length} ligor · ${data.credits_remaining ?? '?'} krediter kvar`;
+  } else $('#updated').textContent = 'Ingen data';
+  render();
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "_info": "Inställningar för Oddskoll. Se README.md. Gratisnivån på The Odds API ger 500 krediter/månad. Skriptet sprider ut krediterna över månadens dagar automatiskt.",
+  "sports": [
+    "icehockey_sweden_hockey_league",
+    "tennis_atp_*",
+    "tennis_wta_*",
+    "soccer_epl",
+    "soccer_uefa_champs_league",
+    "icehockey_nhl",
+    "soccer_spain_la_liga",
+    "soccer_italy_serie_a",
+    "soccer_germany_bundesliga",
+    "soccer_brazil_campeonato",
+    "soccer_argentina_primera_division",
+    "soccer_sweden_allsvenskan",
+    "soccer_efl_champ",
+    "soccer_*",
+    "icehockey_*"
+  ],
+  "markets_by_sport_prefix": {
+    "soccer_": [
+      "h2h",
+      "totals"
+    ],
+    "icehockey_": [
+      "h2h"
+    ],
+    "tennis_": [
+      "h2h"
+    ]
+  },
+  "region": "eu",
+  "my_bookmakers": [
+    "unibet_se",
+    "leovegas_se",
+    "betsson",
+    "nordicbet",
+    "coolbet",
+    "sport888"
+  ],
+  "sharp_bookmaker": "pinnacle",
+  "min_books_for_consensus": 4,
+  "filters": {
+    "min_odds": 1.3,
+    "max_odds": 3.0,
+    "min_fair_probability": 0.45,
+    "min_value": 0.02,
+    "hours_ahead": 36,
+    "max_picks": 15
+  },
+  "monthly_credit_budget": 500,
+  "settle_results": true,
+  "max_credits_per_run": 16
+}
