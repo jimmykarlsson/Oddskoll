@@ -87,7 +87,8 @@ class StatsApi:
             msg = json.dumps(errs, ensure_ascii=False)[:200]
             self.log.append(f"{host}{path}: {msg}")
             print(f"  ! Statistik-API: {msg}", file=sys.stderr)
-            if any(w in msg.lower() for w in ("plan", "limit", "token", "key", "subscription")):
+            low = msg.lower()
+            if any(w in low for w in ("token", "key", "requests", "subscription")) and "date" not in low and "season" not in low:
                 self.blocked.add(host)
             return None
         return body.get("response")
@@ -142,14 +143,16 @@ def _lines(pick, home_form, away_form, h2h, home_id, away_id, extra=None):
     if is_home or is_away:
         team, f, tid = (pick["home"], home_form, home_id) if is_home else (pick["away"], away_form, away_id)
         opp_form = away_form if is_home else home_form
-        lines.append(f"Form {team.split()[0]}: {_form_str(f)} · motst.: {_form_str(opp_form)}")
+        if f or opp_form:
+            lines.append(f"Form {team}: {_form_str(f)} · motst.: {_form_str(opp_form)}")
         if h2h:
             w, d, l, _ = _h2h_summary(h2h, tid, None)
             if w + d + l:
                 lines.append(f"Inbördes senaste {w + d + l}: {w}V {d}O {l}F")
     else:
-        lines.append(f"Form: {pick['home'].split()[0]} {_form_str(home_form)} · "
-                     f"{pick['away'].split()[0]} {_form_str(away_form)}")
+        if home_form or away_form:
+            lines.append(f"Form: {pick['home']} {_form_str(home_form)} · "
+                         f"{pick['away']} {_form_str(away_form)}")
         if h2h:
             w, d, l, goals = _h2h_summary(h2h, home_id, None)
             if mk == "totals" and goals:
@@ -164,8 +167,13 @@ def _lines(pick, home_form, away_form, h2h, home_id, away_id, extra=None):
 
 
 # ------------------------------------------------------------- fotboll
-def _football(api, host, picks, parse_time, cache):
-    dates = sorted({p["start"][:10] for p in picks})
+def _dates(picks, now):
+    ok = {(now + timedelta(days=d)).strftime("%Y-%m-%d") for d in (-1, 0, 1)}
+    return sorted({p["start"][:10] for p in picks} & ok)
+
+
+def _football(api, host, picks, parse_time, cache, now):
+    dates = _dates(picks, now)
     fixtures = []
     for d in dates:
         fixtures += api.get(host, "/fixtures", date=d, timezone="UTC") or []
@@ -202,7 +210,7 @@ def _football(api, host, picks, parse_time, cache):
 
 
 def pick_short(name):
-    return name.split()[0]
+    return name
 
 
 # --------------------------------------------------------------- hockey
@@ -219,8 +227,8 @@ def _hockey_form(api, host, team_id, season, before):
     return out
 
 
-def _hockey(api, host, picks, parse_time, cache):
-    dates = sorted({p["start"][:10] for p in picks})
+def _hockey(api, host, picks, parse_time, cache, now):
+    dates = _dates(picks, now)
     games = []
     for d in dates:
         games += api.get(host, "/games", date=d, timezone="UTC") or []
@@ -240,8 +248,9 @@ def _hockey(api, host, picks, parse_time, cache):
                       key=lambda x: x["date"])[-6:]
         h2h = [(x["date"], x["teams"]["home"]["id"], x["teams"]["away"]["id"],
                 x["scores"]["home"], x["scores"]["away"]) for x in done]
-        cache[p["event_id"]] = {"home_form": hf, "away_form": af, "h2h": h2h,
-                                "home_id": hid, "away_id": aid, "extra": None, "start": p["start"]}
+        if hf or af or h2h:  # spara inte tomma svar, försök igen nästa körning
+            cache[p["event_id"]] = {"home_form": hf, "away_form": af, "h2h": h2h,
+                                    "home_id": hid, "away_id": aid, "extra": None, "start": p["start"]}
 
 
 # ------------------------------------------------------------------ main
@@ -265,7 +274,7 @@ def add_explanations(picks, key, max_calls, parse_time, cache, now):
                 seen.add(p["event_id"])
                 uniq.append(p)
         try:
-            (_football if prefix == "soccer_" else _hockey)(api, host, uniq, parse_time, cache)
+            (_football if prefix == "soccer_" else _hockey)(api, host, uniq, parse_time, cache, now)
         except Exception as e:  # statistik får aldrig stoppa oddsen
             log.append(f"{prefix}: {type(e).__name__}: {e}")
     for p in picks:
