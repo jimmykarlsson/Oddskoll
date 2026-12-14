@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T17:40:41Z",
- "credits_remaining": 486,
+ "generated_at": "2026-12-14T17:42:59Z",
+ "credits_remaining": 479,
  "credits_used_this_run": 7,
  "sports": [
   {
@@ -110,7 +110,7 @@
    "n_books": 11,
    "why": [
     "Marknaden (Pinnacle): rättvist odds 1.50 → 67 %",
-    "Form San: – · motst.: –"
+    "Inbördes senaste 6: 4V 0O 2F"
    ]
   },
   {
@@ -211,7 +211,7 @@
    "n_books": 11,
    "why": [
     "Marknaden (Pinnacle): rättvist odds 1.70 → 59 %",
-    "Form Ottawa: – · motst.: –"
+    "Inbördes senaste 6: 2V 0O 4F"
    ]
   },
   {
@@ -237,7 +237,7 @@
    "n_books": 11,
    "why": [
     "Marknaden (Pinnacle): rättvist odds 1.72 → 58 %",
-    "Form Colorado: – · motst.: –"
+    "Inbördes senaste 6: 3V 0O 3F"
    ]
   },
   {
@@ -341,9 +341,9 @@
    "n_books": 13,
    "why": [
     "Marknaden (snitt 13 bolag): rättvist odds 1.86 → 54 %",
-    "Form: Espanyol V O V O O · Celta F O F F F",
+    "Form: Espanyol V O V O O · Celta Vigo F O F F F",
     "Inbördes: snitt 2.8 mål, 4 av 6 över 2.5",
-    "Mål/match senaste 5: Espanyol 0.8–0.4 · Celta 0.6–2.2"
+    "Mål/match senaste 5: Espanyol 0.8–0.4 · Celta Vigo 0.6–2.2"
    ]
   },
   {
@@ -369,7 +369,7 @@
    "n_books": 12,
    "why": [
     "Marknaden (snitt 12 bolag): rättvist odds 1.86 → 54 %",
-    "Form San: – · motst.: –"
+    "Inbördes senaste 6: 4V 0O 2F"
    ]
   },
   {
@@ -445,7 +445,7 @@
    "n_books": 11,
    "why": [
     "Marknaden (Pinnacle): rättvist odds 1.92 → 52 %",
-    "Form Florida: – · motst.: –"
+    "Inbördes senaste 6: 3V 0O 3F"
    ]
   },
   {
@@ -701,7 +701,14 @@
  ],
  "doubles": [],
  "stats_log": [
-  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this date, try from 2026-12-13 to 2026-12-15.\"}",
-  "Statistikanrop: {'https://v3.football.api-sports.io': 3, 'https://v1.hockey.api-sports.io': 3}, kvar idag: {'https://v3.football.api-sports.io': 97, 'https://v1.hockey.api-sports.io': 98}"
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+  "Statistikanrop: {'https://v3.football.api-sports.io': 3, 'https://v1.hockey.api-sports.io': 14}, kvar idag: {'https://v3.football.api-sports.io': 94, 'https://v1.hockey.api-sports.io': 95}"
  ]
 }
