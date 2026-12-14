@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T17:29:49Z",
- "credits_remaining": 493,
+ "generated_at": "2026-12-14T17:40:41Z",
+ "credits_remaining": 486,
  "credits_used_this_run": 7,
  "sports": [
   {
@@ -31,7 +31,7 @@
   {
    "key": "soccer_italy_serie_a",
    "title": "Serie A - Italy",
-   "events": 2
+   "events": 1
   },
   {
    "key": "soccer_germany_bundesliga",
@@ -71,15 +71,21 @@
    "point": null,
    "outcome": "Juventus",
    "label": "1 – Juventus vinner",
-   "prob": 0.6926,
+   "prob": 0.6937,
    "confidence": 7,
-   "fair_odds": 1.444,
+   "fair_odds": 1.442,
    "min_odds_for_value": 1.47,
    "best_odds": 1.4,
    "best_book": "unibet_se",
-   "value": -0.0303,
+   "value": -0.0288,
    "source": "Pinnacle",
-   "n_books": 25
+   "n_books": 25,
+   "why": [
+    "Marknaden (Pinnacle): rättvist odds 1.44 → 69 %",
+    "Form Juventus: V O V F V · motst.: F F V F V",
+    "Inbördes senaste 6: 4V 0O 2F",
+    "Mål/match senaste 5: Juventus 2.4–1.0 · Monza 1.2–1.4"
+   ]
   },
   {
    "id": "7ba233f382e63016355e276684b26426|h2h|None|San Jose Sharks",
@@ -101,7 +107,11 @@
    "best_book": "betsson",
    "value": -0.0256,
    "source": "Pinnacle",
-   "n_books": 11
+   "n_books": 11,
+   "why": [
+    "Marknaden (Pinnacle): rättvist odds 1.50 → 67 %",
+    "Form San: – · motst.: –"
+   ]
   },
   {
    "id": "163f3d9c74e7bf5c3fdb08bbd93ce315|h2h|None|New Jersey Devils",
@@ -123,7 +133,10 @@
    "best_book": "sport888",
    "value": -0.0355,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.55 → 64 %"
+   ]
   },
   {
    "id": "130069486e99bdf2dc3c88b92df01ba3|h2h|None|Minnesota Wild",
@@ -145,7 +158,10 @@
    "best_book": "sport888",
    "value": -0.0487,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.58 → 63 %"
+   ]
   },
   {
    "id": "7420ee046067516712007d7236f11e93|h2h|None|Nashville Predators",
@@ -167,7 +183,10 @@
    "best_book": "sport888",
    "value": -0.0326,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.62 → 62 %"
+   ]
   },
   {
    "id": "ab2c2eacc35e29d9a522b0a69d0a8f3b|h2h|None|Ottawa Senators",
@@ -189,7 +208,11 @@
    "best_book": "betsson",
    "value": -0.0431,
    "source": "Pinnacle",
-   "n_books": 11
+   "n_books": 11,
+   "why": [
+    "Marknaden (Pinnacle): rättvist odds 1.70 → 59 %",
+    "Form Ottawa: – · motst.: –"
+   ]
   },
   {
    "id": "bd20d3f4bacbceffcebb8afae3e454b3|h2h|None|Colorado Avalanche",
@@ -211,7 +234,11 @@
    "best_book": "sport888",
    "value": -0.0314,
    "source": "Pinnacle",
-   "n_books": 11
+   "n_books": 11,
+   "why": [
+    "Marknaden (Pinnacle): rättvist odds 1.72 → 58 %",
+    "Form Colorado: – · motst.: –"
+   ]
   },
   {
    "id": "69e8360e54f526b39c6a48eb5082592d|totals|2.5|Over",
@@ -233,51 +260,13 @@
    "best_book": "leovegas_se",
    "value": -0.0347,
    "source": "snitt 12 bolag",
-   "n_books": 12
-  },
-  {
-   "id": "782e788027c3b83404872cc28710d661|totals|2.5|Over",
-   "event_id": "782e788027c3b83404872cc28710d661",
-   "sport": "soccer_italy_serie_a",
-   "league": "Serie A - Italy",
-   "start": "2026-12-14T17:35:00Z",
-   "home": "Atalanta BC",
-   "away": "Genoa",
-   "market": "totals",
-   "point": 2.5,
-   "outcome": "Over",
-   "label": "Över 2.5 mål",
-   "prob": 0.5733,
-   "confidence": 6,
-   "fair_odds": 1.744,
-   "min_odds_for_value": 1.78,
-   "best_odds": 1.68,
-   "best_book": "leovegas_se",
-   "value": -0.0369,
-   "source": "snitt 12 bolag",
-   "n_books": 12
-  },
-  {
-   "id": "c4649c4ee56efffa22f0aad2beac71dc|h2h|None|Florida Panthers",
-   "event_id": "c4649c4ee56efffa22f0aad2beac71dc",
-   "sport": "icehockey_nhl",
-   "league": "NHL",
-   "start": "2026-12-15T00:10:00Z",
-   "home": "Philadelphia Flyers",
-   "away": "Florida Panthers",
-   "market": "h2h",
-   "point": null,
-   "outcome": "Florida Panthers",
-   "label": "Florida Panthers vinner (inkl. förl.)",
-   "prob": 0.5533,
-   "confidence": 6,
-   "fair_odds": 1.807,
-   "min_odds_for_value": 1.84,
-   "best_odds": 1.75,
-   "best_book": "betsson",
-   "value": -0.0317,
-   "source": "Pinnacle",
-   "n_books": 11
+   "n_books": 12,
+   "why": [
+    "Marknaden (snitt 12 bolag): rättvist odds 1.74 → 57 %",
+    "Form: Juventus V O V F V · Monza F F V F V",
+    "Inbördes: snitt 2.3 mål, 3 av 6 över 2.5",
+    "Mål/match senaste 5: Juventus 2.4–1.0 · Monza 1.2–1.4"
+   ]
   },
   {
    "id": "9374d22f89ae34b8218d8c85399c96bf|h2h|None|Tampa Bay Lightning",
@@ -299,7 +288,10 @@
    "best_book": "sport888",
    "value": -0.0517,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.82 → 55 %"
+   ]
   },
   {
    "id": "87892bead4d633eba4f3d36524f1e420|h2h|None|Dallas Stars",
@@ -321,29 +313,10 @@
    "best_book": "sport888",
    "value": -0.0538,
    "source": "snitt 5 bolag",
-   "n_books": 5
-  },
-  {
-   "id": "782e788027c3b83404872cc28710d661|h2h|None|Atalanta BC",
-   "event_id": "782e788027c3b83404872cc28710d661",
-   "sport": "soccer_italy_serie_a",
-   "league": "Serie A - Italy",
-   "start": "2026-12-14T17:35:00Z",
-   "home": "Atalanta BC",
-   "away": "Genoa",
-   "market": "h2h",
-   "point": null,
-   "outcome": "Atalanta BC",
-   "label": "1 – Atalanta BC vinner",
-   "prob": 0.542,
-   "confidence": 5,
-   "fair_odds": 1.845,
-   "min_odds_for_value": 1.88,
-   "best_odds": 1.78,
-   "best_book": "betsson",
-   "value": -0.0352,
-   "source": "Pinnacle",
-   "n_books": 25
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.83 → 55 %"
+   ]
   },
   {
    "id": "1d1a2c119065ac2e071edcbb245bed65|totals|2.5|Under",
@@ -357,15 +330,21 @@
    "point": 2.5,
    "outcome": "Under",
    "label": "Under 2.5 mål",
-   "prob": 0.5387,
+   "prob": 0.5389,
    "confidence": 5,
    "fair_odds": 1.856,
    "min_odds_for_value": 1.89,
    "best_odds": 1.81,
    "best_book": "betsson",
-   "value": -0.025,
+   "value": -0.0246,
    "source": "snitt 13 bolag",
-   "n_books": 13
+   "n_books": 13,
+   "why": [
+    "Marknaden (snitt 13 bolag): rättvist odds 1.86 → 54 %",
+    "Form: Espanyol V O V O O · Celta F O F F F",
+    "Inbördes: snitt 2.8 mål, 4 av 6 över 2.5",
+    "Mål/match senaste 5: Espanyol 0.8–0.4 · Celta 0.6–2.2"
+   ]
   },
   {
    "id": "7ba233f382e63016355e276684b26426|h2h|None|San Jose Sharks",
@@ -387,7 +366,11 @@
    "best_book": "leovegas_se",
    "value": -0.0398,
    "source": "snitt 12 bolag",
-   "n_books": 12
+   "n_books": 12,
+   "why": [
+    "Marknaden (snitt 12 bolag): rättvist odds 1.86 → 54 %",
+    "Form San: – · motst.: –"
+   ]
   },
   {
    "id": "e3dbd05d08eea9108e6d86a0fc7a3846|h2h|None|Utah Mammoth",
@@ -409,7 +392,10 @@
    "best_book": "sport888",
    "value": -0.0405,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.88 → 53 %"
+   ]
   },
   {
    "id": "1d03c5fc611756bac357ee659a2bf1ed|h2h|None|St Louis Blues",
@@ -431,7 +417,36 @@
    "best_book": "sport888",
    "value": -0.0493,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden (snitt 5 bolag): rättvist odds 1.89 → 53 %"
+   ]
+  },
+  {
+   "id": "c4649c4ee56efffa22f0aad2beac71dc|h2h|None|Florida Panthers",
+   "event_id": "c4649c4ee56efffa22f0aad2beac71dc",
+   "sport": "icehockey_nhl",
+   "league": "NHL",
+   "start": "2026-12-15T00:10:00Z",
+   "home": "Philadelphia Flyers",
+   "away": "Florida Panthers",
+   "market": "h2h",
+   "point": null,
+   "outcome": "Florida Panthers",
+   "label": "Florida Panthers vinner (inkl. förl.)",
+   "prob": 0.5217,
+   "confidence": 5,
+   "fair_odds": 1.917,
+   "min_odds_for_value": 1.96,
+   "best_odds": 1.82,
+   "best_book": "betsson",
+   "value": -0.0504,
+   "source": "Pinnacle",
+   "n_books": 11,
+   "why": [
+    "Marknaden (Pinnacle): rättvist odds 1.92 → 52 %",
+    "Form Florida: – · motst.: –"
+   ]
   },
   {
    "id": "6a4e48c120817203a59cedb74fbf37ff|h2h|None|Los Angeles Kings",
@@ -453,51 +468,10 @@
    "best_book": "sport888",
    "value": -0.0693,
    "source": "snitt 5 bolag",
-   "n_books": 5
-  },
-  {
-   "id": "c7ed911153c1c0493da9e34be3a3e19e|h2h|None|Montréal Canadiens",
-   "event_id": "c7ed911153c1c0493da9e34be3a3e19e",
-   "sport": "icehockey_nhl",
-   "league": "NHL",
-   "start": "2026-12-15T00:40:00Z",
-   "home": "Montréal Canadiens",
-   "away": "Edmonton Oilers",
-   "market": "h2h",
-   "point": null,
-   "outcome": "Montréal Canadiens",
-   "label": "Montréal Canadiens vinner (inkl. förl.)",
-   "prob": 0.5128,
-   "confidence": 5,
-   "fair_odds": 1.95,
-   "min_odds_for_value": 1.99,
-   "best_odds": 1.91,
-   "best_book": "sport888",
-   "value": -0.0205,
-   "source": "Pinnacle",
-   "n_books": 11
-  },
-  {
-   "id": "3687b7421ae896a7d4f204ac3a424207|h2h|None|Tottenham Hotspur",
-   "event_id": "3687b7421ae896a7d4f204ac3a424207",
-   "sport": "soccer_epl",
-   "league": "EPL",
-   "start": "2026-12-14T20:00:00Z",
-   "home": "Hull City",
-   "away": "Tottenham Hotspur",
-   "market": "h2h",
-   "point": null,
-   "outcome": "Tottenham Hotspur",
-   "label": "2 – Tottenham Hotspur vinner",
-   "prob": 0.5118,
-   "confidence": 5,
-   "fair_odds": 1.954,
-   "min_odds_for_value": 1.99,
-   "best_odds": 1.91,
-   "best_book": "coolbet",
-   "value": -0.0224,
-   "source": "Pinnacle",
-   "n_books": 25
+   "n_books": 5,
+   "why": [
+    "Marknaden: rättvist odds 1.93 → 52 %"
+   ]
   },
   {
    "id": "3687b7421ae896a7d4f204ac3a424207|totals|2.5|Under",
@@ -511,37 +485,68 @@
    "point": 2.5,
    "outcome": "Under",
    "label": "Under 2.5 mål",
-   "prob": 0.5064,
+   "prob": 0.5103,
    "confidence": 5,
-   "fair_odds": 1.975,
-   "min_odds_for_value": 2.01,
-   "best_odds": 1.87,
+   "fair_odds": 1.96,
+   "min_odds_for_value": 2.0,
+   "best_odds": 1.89,
    "best_book": "coolbet",
-   "value": -0.053,
+   "value": -0.0356,
    "source": "Pinnacle",
-   "n_books": 16
+   "n_books": 16,
+   "why": [
+    "Marknaden: rättvist odds 1.96 → 51 %"
+   ]
   },
   {
-   "id": "3687b7421ae896a7d4f204ac3a424207|totals|2.5|Over",
+   "id": "c7ed911153c1c0493da9e34be3a3e19e|h2h|None|Montréal Canadiens",
+   "event_id": "c7ed911153c1c0493da9e34be3a3e19e",
+   "sport": "icehockey_nhl",
+   "league": "NHL",
+   "start": "2026-12-15T00:40:00Z",
+   "home": "Montréal Canadiens",
+   "away": "Edmonton Oilers",
+   "market": "h2h",
+   "point": null,
+   "outcome": "Montréal Canadiens",
+   "label": "Montréal Canadiens vinner (inkl. förl.)",
+   "prob": 0.509,
+   "confidence": 5,
+   "fair_odds": 1.965,
+   "min_odds_for_value": 2.0,
+   "best_odds": 1.91,
+   "best_book": "sport888",
+   "value": -0.0279,
+   "source": "Pinnacle",
+   "n_books": 11,
+   "why": [
+    "Marknaden: rättvist odds 1.97 → 51 %"
+   ]
+  },
+  {
+   "id": "3687b7421ae896a7d4f204ac3a424207|h2h|None|Tottenham Hotspur",
    "event_id": "3687b7421ae896a7d4f204ac3a424207",
    "sport": "soccer_epl",
    "league": "EPL",
    "start": "2026-12-14T20:00:00Z",
    "home": "Hull City",
    "away": "Tottenham Hotspur",
-   "market": "totals",
-   "point": 2.5,
-   "outcome": "Over",
-   "label": "Över 2.5 mål",
-   "prob": 0.4936,
+   "market": "h2h",
+   "point": null,
+   "outcome": "Tottenham Hotspur",
+   "label": "2 – Tottenham Hotspur vinner",
+   "prob": 0.5063,
    "confidence": 5,
-   "fair_odds": 2.026,
-   "min_odds_for_value": 2.07,
-   "best_odds": 2.0,
+   "fair_odds": 1.975,
+   "min_odds_for_value": 2.01,
+   "best_odds": 1.91,
    "best_book": "coolbet",
-   "value": -0.0128,
+   "value": -0.033,
    "source": "Pinnacle",
-   "n_books": 16
+   "n_books": 25,
+   "why": [
+    "Marknaden: rättvist odds 1.98 → 51 %"
+   ]
   },
   {
    "id": "c7ed911153c1c0493da9e34be3a3e19e|h2h|None|Edmonton Oilers",
@@ -555,15 +560,43 @@
    "point": null,
    "outcome": "Edmonton Oilers",
    "label": "Edmonton Oilers vinner (inkl. förl.)",
-   "prob": 0.4872,
+   "prob": 0.491,
    "confidence": 5,
-   "fair_odds": 2.053,
-   "min_odds_for_value": 2.09,
+   "fair_odds": 2.036,
+   "min_odds_for_value": 2.08,
    "best_odds": 1.94,
    "best_book": "betsson",
-   "value": -0.0549,
+   "value": -0.0474,
    "source": "Pinnacle",
-   "n_books": 11
+   "n_books": 11,
+   "why": [
+    "Marknaden: rättvist odds 2.04 → 49 %"
+   ]
+  },
+  {
+   "id": "3687b7421ae896a7d4f204ac3a424207|totals|2.5|Over",
+   "event_id": "3687b7421ae896a7d4f204ac3a424207",
+   "sport": "soccer_epl",
+   "league": "EPL",
+   "start": "2026-12-14T20:00:00Z",
+   "home": "Hull City",
+   "away": "Tottenham Hotspur",
+   "market": "totals",
+   "point": 2.5,
+   "outcome": "Over",
+   "label": "Över 2.5 mål",
+   "prob": 0.4897,
+   "confidence": 5,
+   "fair_odds": 2.042,
+   "min_odds_for_value": 2.08,
+   "best_odds": 1.98,
+   "best_book": "coolbet",
+   "value": -0.0303,
+   "source": "Pinnacle",
+   "n_books": 16,
+   "why": [
+    "Marknaden: rättvist odds 2.04 → 49 %"
+   ]
   },
   {
    "id": "6a4e48c120817203a59cedb74fbf37ff|h2h|None|Detroit Red Wings",
@@ -585,7 +618,35 @@
    "best_book": "sport888",
    "value": -0.0341,
    "source": "snitt 5 bolag",
-   "n_books": 5
+   "n_books": 5,
+   "why": [
+    "Marknaden: rättvist odds 2.07 → 48 %"
+   ]
+  },
+  {
+   "id": "c4649c4ee56efffa22f0aad2beac71dc|h2h|None|Philadelphia Flyers",
+   "event_id": "c4649c4ee56efffa22f0aad2beac71dc",
+   "sport": "icehockey_nhl",
+   "league": "NHL",
+   "start": "2026-12-15T00:10:00Z",
+   "home": "Philadelphia Flyers",
+   "away": "Florida Panthers",
+   "market": "h2h",
+   "point": null,
+   "outcome": "Philadelphia Flyers",
+   "label": "Philadelphia Flyers vinner (inkl. förl.)",
+   "prob": 0.4783,
+   "confidence": 5,
+   "fair_odds": 2.091,
+   "min_odds_for_value": 2.13,
+   "best_odds": 2.0,
+   "best_book": "sport888",
+   "value": -0.0435,
+   "source": "Pinnacle",
+   "n_books": 11,
+   "why": [
+    "Marknaden: rättvist odds 2.09 → 48 %"
+   ]
   },
   {
    "id": "ab2c2eacc35e29d9a522b0a69d0a8f3b|h2h|None|Ottawa Senators",
@@ -599,16 +660,48 @@
    "point": null,
    "outcome": "Ottawa Senators",
    "label": "1 – Ottawa Senators vinner",
-   "prob": 0.4739,
+   "prob": 0.4726,
    "confidence": 5,
-   "fair_odds": 2.11,
-   "min_odds_for_value": 2.15,
+   "fair_odds": 2.116,
+   "min_odds_for_value": 2.16,
    "best_odds": 2.02,
    "best_book": "leovegas_se",
-   "value": -0.0428,
+   "value": -0.0454,
    "source": "snitt 12 bolag",
-   "n_books": 12
+   "n_books": 12,
+   "why": [
+    "Marknaden: rättvist odds 2.12 → 47 %"
+   ]
+  },
+  {
+   "id": "1d03c5fc611756bac357ee659a2bf1ed|h2h|None|Winnipeg Jets",
+   "event_id": "1d03c5fc611756bac357ee659a2bf1ed",
+   "sport": "icehockey_nhl",
+   "league": "NHL",
+   "start": "2026-12-16T01:10:00Z",
+   "home": "St Louis Blues",
+   "away": "Winnipeg Jets",
+   "market": "h2h",
+   "point": null,
+   "outcome": "Winnipeg Jets",
+   "label": "Winnipeg Jets vinner (inkl. förl.)",
+   "prob": 0.4718,
+   "confidence": 5,
+   "fair_odds": 2.119,
+   "min_odds_for_value": 2.16,
+   "best_odds": 2.0,
+   "best_book": "sport888",
+   "value": -0.0563,
+   "source": "snitt 5 bolag",
+   "n_books": 5,
+   "why": [
+    "Marknaden: rättvist odds 2.12 → 47 %"
+   ]
   }
  ],
- "doubles": []
+ "doubles": [],
+ "stats_log": [
+  "https://v1.hockey.api-sports.io/games: {\"plan\": \"Free plans do not have access to this date, try from 2026-12-13 to 2026-12-15.\"}",
+  "Statistikanrop: {'https://v3.football.api-sports.io': 3, 'https://v1.hockey.api-sports.io': 3}, kvar idag: {'https://v3.football.api-sports.io': 97, 'https://v1.hockey.api-sports.io': 98}"
+ ]
 }
