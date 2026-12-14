@@ -8,13 +8,15 @@ Dagens bästa singelspel – fotboll, hockey och tennis – med säkerhet 1–10
 2. **Värde.** `chans × odds − 1`, mot de bästa oddsen hos svenska bolag (Unibet, LeoVegas, Betsson, NordicBet, Coolbet, 888sport). Plus = spelet betalar mer än det borde.
 3. **Säkerhet 1–10** = chansen avrundad, 7/10 ≈ 70 %.
 4. **bet365** finns inte i gratis-API:t. Varje kort visar därför *"Spela om bet365 ger minst X"*. Skriv in bet365-oddset i "Mina odds" så räknas värdet om, även för dubblar.
-5. **Historik.** Alla värdespel loggas och rättas automatiskt efter matchen. Efter 100–200 spel vet du om det fungerar.
+5. **Förklaring per kort.** Form (V/O/F), inbördes möten och målsnitt från API-Football, plus vad marknaden säger. Statistiken är bara förklaring – siffran x/10 kommer från oddsen. Tennis får bara marknadsraden.
+6. **Historik.** Alla värdespel loggas och rättas automatiskt efter matchen. Efter 100–200 spel vet du om det fungerar.
 
 ## Kom igång (ca 5 min)
 
 1. Skaffa en gratis nyckel på <https://the-odds-api.com> (gratisnivån räcker för en körning per dag).
 2. I repot: **Settings → Secrets and variables → Actions → New repository secret**
    Namn: `ODDS_API_KEY`, värde: din nyckel.
+   Lägg också till `API_FOOTBALL_KEY` (gratis på <https://dashboard.api-football.com>, 100 anrop/dag) för form och inbördes möten. Utan den visas bara marknadsraden.
 3. **Settings → Pages**: Source = *Deploy from a branch*, branch = `main`, mapp = `/ (root)`.
 4. **Actions → Uppdatera odds → Run workflow** för första hämtningen. Sedan körs den automatiskt 08:40 varje morgon.
 5. Öppna sidan och lägg den på hemskärmen (Dela → Lägg till på hemskärmen).

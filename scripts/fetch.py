@@ -341,6 +341,18 @@ def main():
     safest = sorted((c for c in cands if c not in value_picks),
                     key=lambda c: c["prob"], reverse=True)[:25]
 
+    # Förklaringar: marknadsrad på alla, statistik på värdespel + de säkraste.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from stats import add_explanations
+    cache_path = os.path.join(DATA, "stats_cache.json")
+    cache = load_json(cache_path, {})
+    n_stats = cfg.get("stats_cards", 15)
+    stats_log = add_explanations(value_picks + safest[:n_stats], os.environ.get("API_FOOTBALL_KEY"),
+                                 cfg.get("stats_max_calls_per_sport", 40), parse_time, cache, NOW)
+    for c in safest[n_stats:]:
+        c["why"] = [f"Marknaden: rättvist odds {c['fair_odds']:.2f} → {round(c['prob'] * 100)} %"]
+    save_json(cache_path, cache)
+
     # Logga värdespel för uppföljning (en gång per spel).
     known = {h["id"] for h in history}
     for c in value_picks:
@@ -360,6 +372,7 @@ def main():
         "picks": value_picks,
         "others": safest,
         "doubles": best_doubles(value_picks),
+        "stats_log": stats_log,
     })
     save_json(os.path.join(DATA, "history.json"), history)
     print(f"Klart: {len(value_picks)} värdespel, {len(safest)} övriga. "

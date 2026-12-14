@@ -50,5 +50,7 @@
   },
   "monthly_credit_budget": 500,
   "settle_results": true,
-  "max_credits_per_run": 16
+  "max_credits_per_run": 16,
+  "stats_cards": 15,
+  "stats_max_calls_per_sport": 40
 }

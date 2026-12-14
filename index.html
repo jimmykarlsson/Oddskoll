@@ -59,6 +59,8 @@ nav button{flex:1;border:0;background:none;color:var(--muted);padding:10px 0 12p
 nav button.on{color:var(--accent);font-weight:700}
 nav span{display:block;font-size:19px}
 .note{font-size:12.5px;color:var(--muted);margin:8px 4px}
+.why{margin:8px 0 2px;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.why div:first-child{color:var(--ink)}
 .badge{background:var(--accent);color:#fff;border-radius:99px;padding:0 6px;font-size:11px;margin-left:3px}
 </style>
 </head>
@@ -113,6 +115,7 @@ function card(p){
     <div class="conf"><div class="dots">${dots}</div><b>${p.confidence}/10</b>
       <span class="lbl">${Math.round(p.prob*100)} % chans</span>
       <span class="val ${v>=0?'pos':'neg'}" style="margin-left:auto">${pct(v)}</span></div>
+    ${p.why && p.why.length ? `<div class="why">${p.why.map(l=>`<div>${esc(l)}</div>`).join('')}</div>` : ''}
     <div class="grid">
       <div><span class="lbl">Bästa odds</span><b>${fmt(p.best_odds)}</b>${esc(BOOKS[p.best_book]||p.best_book)}</div>
       <div><span class="lbl">Spela om bet365 ger minst</span><b>${fmt(p.min_odds_for_value)}</b>rättvist ${fmt(p.fair_odds)}</div>
@@ -121,7 +124,7 @@ function card(p){
       <input type="number" step="0.01" min="1.01" inputmode="decimal" placeholder="${fmt(p.best_odds)}" value="${own?myOdds[p.id]:''}" data-odds="${esc(p.id)}">
       <label>Dubbel <input type="checkbox" data-dbl="${esc(p.id)}" ${dbl.includes(p.id)?'checked':''}></label>
     </div>
-    <div class="note">Källa: ${esc(p.source)} · ${p.n_books} bolag</div>
+    <div class="note">${p.n_books} bolag jämförda · form visas äldst → senast</div>
   </div>`;
 }
 
