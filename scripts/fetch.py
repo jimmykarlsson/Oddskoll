@@ -245,15 +245,17 @@ def best_doubles(picks, limit=5, max_odds=4.5):
 
 
 # --------------------------------------------------------------- avräkning
-def settle(api, history, active_keys):
+def settle(api, history, active_keys, max_cost=6):
     pending = [h for h in history if h["status"] == "pending"
                and parse_time(h["start"]) < NOW - timedelta(hours=3)]
     sports = sorted({h["sport"] for h in pending})
+    spent = 0
     for sport in sports:
         if sport not in active_keys:
             continue
-        if api.remaining is not None and api.remaining < 5:
-            break
+        if spent + 2 > max_cost:
+            break  # resten rättas vid nästa körning
+        spent += 2
         data = api.get(f"/sports/{sport}/scores", daysFrom=3, dateFormat="iso", _cost=2)
         if not data:
             continue
@@ -283,6 +285,7 @@ def settle(api, history, active_keys):
                     h["status"] = "won" if (h["outcome"] == "Over") == over else "lost"
             else:
                 h["status"] = "void"
+    return spent
 
 
 # ------------------------------------------------------------------- main
@@ -297,19 +300,21 @@ def main():
 
     active = api.get("/sports") or []  # gratis anrop
     active_keys = {s["key"] for s in active}
-    history = load_json(os.path.join(DATA, "history.json"), [])
-    if cfg.get("settle_results", True):
-        settle(api, history, active_keys)
-
-    chosen, titles = choose_sports(cfg, active)
-    # Sprid krediterna över resten av månaden (sports-anropet ovan är gratis
-    # och ger x-requests-remaining).
+    # Dagsbudget: aldrig mer än max_credits_per_run, och det som är kvar
+    # sprids över resten av månaden. Sports-anropet ovan är gratis och ger
+    # x-requests-remaining. Rättning av resultat räknas in i samma budget.
     budget = cfg.get("max_credits_per_run", 16)
     if api.remaining is not None:
         nxt = (NOW.replace(day=28) + timedelta(days=4)).replace(day=1)
         days_left = max(1, (nxt.date() - NOW.date()).days)
         budget = min(budget, max(0, (api.remaining - 6) // days_left))
+
+    history = load_json(os.path.join(DATA, "history.json"), [])
     spent = 0
+    if cfg.get("settle_results", True):
+        spent = settle(api, history, active_keys, max_cost=min(6, budget))
+
+    chosen, titles = choose_sports(cfg, active)
     all_rows, fetched = [], []
     for sport in chosen:
         mk = markets_for(cfg, sport)
