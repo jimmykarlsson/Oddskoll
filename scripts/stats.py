@@ -240,9 +240,9 @@ def _hockey(api, host, picks, parse_time, cache, now):
         if not g:
             continue
         hid, aid = g["teams"]["home"]["id"], g["teams"]["away"]["id"]
-        season = g.get("league", {}).get("season")
-        hf = _hockey_form(api, host, hid, season, g["date"]) if season else ""
-        af = _hockey_form(api, host, aid, season, g["date"]) if season else ""
+        # Gratisplanen för hockey ger inte tillgång till innevarande säsong,
+        # så form hoppas över (sparar anrop). Inbördes möten fungerar.
+        hf = af = ""
         raw = api.get(host, "/games/h2h", h2h=f"{hid}-{aid}") or []
         done = sorted((x for x in raw if x.get("status", {}).get("short") in ("FT", "AOT", "AP")),
                       key=lambda x: x["date"])[-6:]
