@@ -35,7 +35,8 @@
   "best_book": "coolbet",
   "value": 0.0377,
   "logged_at": "2026-12-18T14:21:29Z",
-  "status": "pending"
+  "status": "lost",
+  "result": "1–5"
  },
  {
   "id": "d4c587c3ee53bff6055bbb18aadd5625|h2h|None|Timrå IK",
@@ -54,6 +55,44 @@
   "best_book": "coolbet",
   "value": 0.0219,
   "logged_at": "2026-12-18T14:21:29Z",
+  "status": "pending"
+ },
+ {
+  "id": "031ed5df797e224f00ff459e454c7013|h2h|None|Villarreal",
+  "event_id": "031ed5df797e224f00ff459e454c7013",
+  "sport": "soccer_spain_la_liga",
+  "league": "La Liga - Spain",
+  "start": "2026-12-19T17:30:00Z",
+  "home": "CA Osasuna",
+  "away": "Villarreal",
+  "market": "h2h",
+  "point": null,
+  "outcome": "Villarreal",
+  "label": "2 – Villarreal vinner",
+  "prob": 0.4578,
+  "best_odds": 2.23,
+  "best_book": "unibet_se",
+  "value": 0.0209,
+  "logged_at": "2026-12-19T13:33:06Z",
+  "status": "pending"
+ },
+ {
+  "id": "3696f180e157affafd42bcf81e2e1f5f|totals|2.5|Under",
+  "event_id": "3696f180e157affafd42bcf81e2e1f5f",
+  "sport": "soccer_italy_serie_a",
+  "league": "Serie A - Italy",
+  "start": "2026-12-20T14:00:00Z",
+  "home": "Venezia",
+  "away": "Monza",
+  "market": "totals",
+  "point": 2.5,
+  "outcome": "Under",
+  "label": "Under 2.5 mål",
+  "prob": 0.5,
+  "best_odds": 2.04,
+  "best_book": "leovegas_se",
+  "value": 0.02,
+  "logged_at": "2026-12-19T13:33:06Z",
   "status": "pending"
  }
 ]
