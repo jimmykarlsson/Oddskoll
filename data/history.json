@@ -16,7 +16,8 @@
   "best_book": "coolbet",
   "value": 0.0606,
   "logged_at": "2026-12-18T14:21:29Z",
-  "status": "pending"
+  "status": "lost",
+  "result": "0–4"
  },
  {
   "id": "2d1953b6e59e78fc4fa48b33501f0ed4|totals|3.5|Under",
@@ -55,7 +56,8 @@
   "best_book": "coolbet",
   "value": 0.0219,
   "logged_at": "2026-12-18T14:21:29Z",
-  "status": "pending"
+  "status": "lost",
+  "result": "3–6"
  },
  {
   "id": "031ed5df797e224f00ff459e454c7013|h2h|None|Villarreal",
@@ -94,6 +96,7 @@
   "best_book": "leovegas_se",
   "value": 0.02,
   "logged_at": "2026-12-19T13:33:06Z",
-  "status": "pending"
+  "status": "lost",
+  "result": "1–2"
  }
 ]
