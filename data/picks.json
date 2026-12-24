@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T15:10:35Z",
+ "generated_at": "2026-12-24T15:05:57Z",
  "credits_remaining": 412,
  "credits_used_this_run": 0,
  "sports": [
@@ -44,8 +44,8 @@
    "events": 0
   },
   {
-   "key": "soccer_australia_aleague",
-   "title": "A-League",
+   "key": "soccer_fa_cup",
+   "title": "FA Cup",
    "events": 0
   }
  ],
