@@ -98,5 +98,24 @@
   "logged_at": "2026-12-19T13:33:06Z",
   "status": "lost",
   "result": "1–2"
+ },
+ {
+  "id": "54a12351c551a5d5ef1677bbefb36256|h2h|None|Växjö Lakers",
+  "event_id": "54a12351c551a5d5ef1677bbefb36256",
+  "sport": "icehockey_sweden_hockey_league",
+  "league": "SHL",
+  "start": "2026-12-26T17:00:00Z",
+  "home": "Örebro HK",
+  "away": "Växjö Lakers",
+  "market": "h2h",
+  "point": null,
+  "outcome": "Växjö Lakers",
+  "label": "Växjö Lakers vinner (inkl. förl.)",
+  "prob": 0.4684,
+  "best_odds": 2.19,
+  "best_book": "coolbet",
+  "value": 0.0258,
+  "logged_at": "2026-12-25T15:08:49Z",
+  "status": "pending"
  }
 ]
