@@ -116,6 +116,26 @@
   "best_book": "coolbet",
   "value": 0.0258,
   "logged_at": "2026-12-25T15:08:49Z",
+  "status": "lost",
+  "result": "3–0"
+ },
+ {
+  "id": "63c0a9e3dd1c36df28587983c412e818|h2h|None|Malmö Redhawks",
+  "event_id": "63c0a9e3dd1c36df28587983c412e818",
+  "sport": "icehockey_sweden_hockey_league",
+  "league": "SHL",
+  "start": "2026-12-28T18:00:00Z",
+  "home": "IF Björklöven",
+  "away": "Malmö Redhawks",
+  "market": "h2h",
+  "point": null,
+  "outcome": "Malmö Redhawks",
+  "label": "Malmö Redhawks vinner (inkl. förl.)",
+  "prob": 0.6244,
+  "best_odds": 1.66,
+  "best_book": "coolbet",
+  "value": 0.0365,
+  "logged_at": "2026-12-27T14:46:43Z",
   "status": "pending"
  }
 ]
